@@ -1,0 +1,72 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "superphreak"
+version = "1.0.0"
+description = "Own the phone you paid $1,000 for. Local-only X-Ray, reversible debloat, tracker cage, EXIF scrub & 72-tool MCP for Android, stock iOS, and jailbroken iOS."
+readme = "README.md"
+license = "LicenseRef-MITNC-1.1"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [
+    { name = "Collaborative Dynamics" },
+]
+keywords = [
+    "android",
+    "ios",
+    "phone",
+    "privacy",
+    "debloat",
+    "adb",
+    "pymobiledevice3",
+    "mcp",
+    "mcp-server",
+    "cli",
+    "agent-skills",
+    "device-sovereignty",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Security",
+    "Topic :: System :: Systems Administration",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.2.0"]
+ios = ["pymobiledevice3>=4.0.0"]
+all = ["mcp>=1.2.0", "pymobiledevice3>=4.0.0"]
+dev = ["pytest>=8.0.0", "mcp>=1.2.0"]
+
+[project.urls]
+Homepage = "https://github.com/Stunspot/superphreak"
+Playground = "https://stunspot.github.io/superphreak/"
+Repository = "https://github.com/Stunspot/superphreak"
+Issues = "https://github.com/Stunspot/superphreak/issues"
+
+[project.scripts]
+superphreak = "superphreak.cli.main:main"
+phreak = "superphreak.cli.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/superphreak"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"skills/superphreak" = "superphreak/bundled_skill/superphreak"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

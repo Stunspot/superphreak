@@ -1,0 +1,70 @@
+graph TD
+    subgraph "Adapters (Outer Ring)"
+        CLI["cli/main.py<br/>superphreak / phreak CLI (android, ios, ios-jb, tools, core)"]
+        MCP["mcp_server/server.py + catalog.py<br/>72 tools · 8 families · compact/full schemas · guided prompts"]
+        DECK["deck/server.py + signal_graph.py + ui.html<br/>127.0.0.1 zero-cloud interactive Signal Desk & SSE patchbay"]
+        SKILL["skills/superphreak/SKILL.md<br/>Progressive-disclosure agent instructions (v1.0.0)"]
+    end
+
+    subgraph "Execution Muscle & Upstream Engines"
+        AM["engines/android_muscle.py<br/>Multi-OEM Debloat · 5-Layer Spyware Cage · Real CCleaner · UI Switchboard · Roles"]
+        IM["engines/ios_muscle.py<br/>Stock iOS: Live PKTAP Sniffer · Multi-Payload .mobileconfig · Cache/Crash · TCC.db · SpringBoard"]
+        JB["engines/ios_jb_muscle.py<br/>Jailbroken iOS (Rootless/Rootful SSH): Tweak Toggle · Crash Blame · dpkg/APT · Daemons · iCleaner · Hosts · Choicy"]
+        TM["engines/tools_manager.py<br/>Official Host Installers (adb/scrcpy/pm3/MVT/REA) · Android FOSS Kit · USB SSH Tunnel · Direct MVT/REA"]
+    end
+
+    subgraph "Application Workflows"
+        DOCTOR["application/doctor.py<br/>Read-only host, managed bin, SSH & provider probe"]
+        AUDIT["application/audit.py<br/>Android + stock iOS unified discovery & audit"]
+        REMEDIATE["application/remediate.py<br/>Plan → Brick Guard → Undo Scripts → Apply → Verify → Full Rollback (Android/iOS/iOS-JB)"]
+        DRIFT["application/drift.py<br/>Declarative manifest vs live OTA drift diff"]
+        SETUP["application/setup.py<br/>Additive multi-harness MCP & skill setup with backup"]
+        HANDOFF["application/handoff.py<br/>Provenance handoffs to REA, MVT, and Shizuku"]
+    end
+
+    subgraph "Tier-1 Bounded Providers & Custody"
+        ADB["providers/adb_provider.py<br/>Fixed-vector ADB (POSIX shell-quoted, managed-bin fallback)"]
+        IOS["providers/ios_provider.py<br/>Fixed-vector pymobiledevice3 (apps/sizes/pcap/crashes/SpringBoard/profiles)"]
+        SSH["providers/ssh_ios_provider.py<br/>Fixed-vector key-based OpenSSH (rootless /var/jb, roothide, & rootful /)"]
+        PROC["providers/process.py<br/>Owned subprocess runner: deadlines & byte caps"]
+        LEDGER["ledger/store.py + transactions.py<br/>SQLite WAL Evidence Ledger + standalone undo.sh/undo.ps1"]
+    end
+
+    subgraph "Tier-0 Zero-Dep Format Parsers"
+        APK["parsers/apk_static.py<br/>ZIP · Signing Block v2/v3 · Binary AXML · DEX trackers"]
+        IOSR["parsers/ios_privacy_report.py<br/>Apple App_Privacy_Report_*.ndjson (domains + TCC sensors)"]
+        MC["parsers/ios_mobileconfig.py<br/>Apple .mobileconfig DoH/DoT generator & risk inspector"]
+        PCAP["parsers/pcap_dns.py<br/>PCAP/PCAPNG + Apple PKTAP proc/PID DNS & TLS-SNI"]
+        IPS["parsers/ios_ips.py + ios_backup.py<br/>Apple .ips crash reader & Manifest.db backup audit"]
+        FEEDS["parsers/feeds.py<br/>110 multi-OEM bloat rules + pluggable user-synced feeds (UAD-NG, Exodus, HaGeZi, StevenBlack)"]
+    end
+
+    subgraph "Pure Domain Core (Inner Ring)"
+        GUARD["domain/brick_guard.py<br/>Capability-Graph Dependency, Bootloop & JB Daemon/Bootstrap Solver"]
+        PROFILES["domain/profiles.py + recipes.py<br/>Paired Apply/Revert recipes & TOML/JSON manifests"]
+        EVIDENCE["domain/evidence.py + models.py + errors.py<br/>Content-addressed Evidence, epistemic tags, tagged error algebra"]
+    end
+
+    CLI --> AM & IM & JB & TM & DOCTOR & AUDIT & REMEDIATE & DRIFT & SETUP & HANDOFF & DECK
+    MCP --> AM & IM & JB & TM & DOCTOR & AUDIT & REMEDIATE & DRIFT & HANDOFF
+    DECK --> AM & IM & JB & TM & DOCTOR & AUDIT & REMEDIATE & LEDGER
+    SKILL -.-> MCP & CLI
+
+    AM --> GUARD & ADB & LEDGER & APK & FEEDS
+    IM --> GUARD & IOS & LEDGER & MC & PCAP & IPS & FEEDS
+    JB --> GUARD & SSH & LEDGER & FEEDS
+    TM --> ADB & IOS & PROC & LEDGER
+    DOCTOR --> ADB & IOS & SSH & TM & LEDGER & FEEDS
+    AUDIT --> ADB & IOS & LEDGER & FEEDS
+    REMEDIATE --> GUARD & PROFILES & ADB & IOS & SSH & LEDGER & MC
+    DRIFT --> AUDIT & PROFILES & LEDGER
+    HANDOFF --> LEDGER
+
+    ADB --> PROC & FEEDS & EVIDENCE
+    IOS --> PROC & EVIDENCE
+    SSH --> PROC & EVIDENCE
+    LEDGER --> EVIDENCE
+    APK & IOSR & PCAP --> FEEDS & EVIDENCE
+    MC & IPS --> EVIDENCE
+    GUARD --> EVIDENCE
+    PROFILES --> EVIDENCE

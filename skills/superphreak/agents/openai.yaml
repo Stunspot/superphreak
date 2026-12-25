@@ -1,0 +1,6 @@
+interface:
+  display_name: "SuperPhreak"
+  short_description: "📱 Android, stock iOS & jailbroken iOS debloat, tracker cage, cleaning, tuning, and rollback."
+  default_prompt: "Use SuperPhreak to audit my Android, stock iPhone, or jailbroken iPhone, safely debloat or triage crashing tweaks with Brick Guard, cage trackers, clean real storage cruft, tune UI/DNS, and keep one-click undo."
+policy:
+  allow_implicit_invocation: true
